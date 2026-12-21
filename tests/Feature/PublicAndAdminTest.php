@@ -34,6 +34,8 @@ class PublicAndAdminTest extends TestCase
         $response->assertSee('U.511 Tahun 2021');
         $response->assertSee('Cek Jadwal Keberangkatan (via WA)');
         $response->assertSee('grid-cols-2 lg:grid-cols-3', false);
+        $response->assertSee('id="floatingBottomNav"', false);
+        $response->assertSee('lg:hidden bg-white/95', false);
         $response->assertSee('Umroh 12 Hari Paket Mina (Umroh Serasa Haji)');
         $response->assertSeeInOrder([
             'Umroh Milad Arminareka (Arofa B, Mina & Muzdalifah)',

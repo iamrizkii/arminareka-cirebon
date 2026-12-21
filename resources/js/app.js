@@ -153,21 +153,6 @@ document.addEventListener('DOMContentLoaded', () => {
         vid?.play().catch(() => {});
     }
 
-    // Show Floating Bottom Navigation only after scrolling past hero
-    const floatingNav = document.getElementById('floatingBottomNav');
-    if (floatingNav) {
-        const updateFloatingNav = () => {
-            const show = window.scrollY > 260;
-            floatingNav.classList.toggle('opacity-0', !show);
-            floatingNav.classList.toggle('translate-y-4', !show);
-            floatingNav.classList.toggle('pointer-events-none', !show);
-            floatingNav.classList.toggle('opacity-100', show);
-            floatingNav.classList.toggle('translate-y-0', show);
-        };
-        window.addEventListener('scroll', updateFloatingNav, { passive: true });
-        updateFloatingNav();
-    }
-
     // Package category filter
     const filterButtons = document.querySelectorAll('[data-package-filter]');
     const packageCards = document.querySelectorAll('[data-package-card]');
@@ -216,6 +201,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             link.classList.toggle('bg-navy-800', isActive);
                             link.classList.toggle('text-white', isActive);
                             link.classList.toggle('text-slate-600', !isActive);
+                            link.classList.toggle('hover:text-navy-800', !isActive);
                         } else {
                             link.classList.toggle('text-gold-600', isActive);
                             link.classList.toggle('font-semibold', isActive);
