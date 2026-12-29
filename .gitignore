@@ -28,4 +28,5 @@ Thumbs.db
 /PROJECT-WEB
 /slide
 /public/uploads/gallery/baru
+/public/uploads/packages/paket_baru
 /database/*.sqlite

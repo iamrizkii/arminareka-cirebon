@@ -184,6 +184,30 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Education category filter
+    const eduFilterButtons = document.querySelectorAll('[data-education-filter]');
+    const eduCards = document.querySelectorAll('[data-education-card]');
+
+    if (eduFilterButtons.length > 0) {
+        eduFilterButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const selected = btn.getAttribute('data-education-filter');
+                eduFilterButtons.forEach((b) => {
+                    b.classList.remove('bg-navy-800', 'text-white', 'shadow-md');
+                    b.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+                });
+                btn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+                btn.classList.add('bg-navy-800', 'text-white', 'shadow-md');
+
+                eduCards.forEach((card) => {
+                    const cat = card.getAttribute('data-category');
+                    const show = selected === 'all' || cat === selected;
+                    card.classList.toggle('hidden', !show);
+                });
+            });
+        });
+    }
+
     // Floating scroll navigation active highlight
     const sections = document.querySelectorAll('section[id], footer[id]');
     const navLinks = document.querySelectorAll('[data-scroll-link]');

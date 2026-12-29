@@ -25,11 +25,12 @@
                     </div>
                 </a>
 
-                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-700">
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-700">
                     <a href="#beranda" data-scroll-link class="hover:text-navy-800 transition">Beranda</a>
                     <a href="#paket" data-scroll-link class="hover:text-navy-800 transition">Paket</a>
                     <a href="#legal" data-scroll-link class="hover:text-navy-800 transition">Legalitas</a>
                     <a href="#galeri" data-scroll-link class="hover:text-navy-800 transition">Galeri</a>
+                    <a href="#edukasi" data-scroll-link class="hover:text-navy-800 transition">Edukasi</a>
                     <a href="#review" data-scroll-link class="hover:text-navy-800 transition">Review</a>
                     <a href="#kontak" data-scroll-link class="hover:text-navy-800 transition">Kontak</a>
                 </nav>
@@ -57,6 +58,7 @@
                     <a href="#paket" class="px-3 py-2 rounded-lg hover:bg-slate-100">Katalog Paket</a>
                     <a href="#legal" class="px-3 py-2 rounded-lg hover:bg-slate-100">Legalitas Resmi</a>
                     <a href="#galeri" class="px-3 py-2 rounded-lg hover:bg-slate-100">Galeri Foto & Video</a>
+                    <a href="#edukasi" class="px-3 py-2 rounded-lg hover:bg-slate-100">Edukasi Tanah Suci</a>
                     <a href="#review" class="px-3 py-2 rounded-lg hover:bg-slate-100">Testimoni Jamaah</a>
                     <a href="#kontak" class="px-3 py-2 rounded-lg hover:bg-slate-100">Alamat & Kontak</a>
                 </div>
@@ -605,8 +607,74 @@
         </div>
     </section>
 
-    {{-- Section 5: Review & Testimoni + Banner CTA (#review) --}}
-    <section id="review" class="py-16 lg:py-24 bg-white border-t border-slate-200/80">
+    {{-- Section 5: Edukasi Kota Makkah & Masjidil Haram (#edukasi) --}}
+    @if(!empty($educationItems))
+        <section id="edukasi" class="py-16 lg:py-24 bg-white border-t border-slate-200/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-10">
+                    <span class="inline-block rounded-full bg-gold-500/15 text-gold-600 font-bold text-xs uppercase tracking-wider px-4 py-1.5 mb-3">
+                        Wawasan & Panduan Tanah Suci
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900">
+                        Edukasi Kota Makkah & Masjidil Haram
+                    </h2>
+                    <p class="text-slate-600 mt-3 text-base">
+                        Kenali tempat-tempat bersejarah dan lokasi mustajab di Kota Makkah serta area Masjidil Haram sebagai bekal persiapan ibadah Umroh & Haji Anda. Klik gambar untuk memperbesar poster.
+                    </p>
+                </div>
+
+                {{-- Category Filter Tabs --}}
+                <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2.5 mb-6 sm:mb-10">
+                    <button type="button" data-education-filter="all"
+                            class="px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-semibold bg-navy-800 text-white shadow-md transition cursor-pointer">
+                        Semua ({{ count($educationItems) }})
+                    </button>
+                    @foreach($educationCategories as $eduCategory)
+                        <button type="button" data-education-filter="{{ $eduCategory }}"
+                                class="px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-navy-800 transition cursor-pointer">
+                            {{ $eduCategory }} ({{ collect($educationItems)->where('category', $eduCategory)->count() }})
+                        </button>
+                    @endforeach
+                </div>
+
+                {{-- Poster Grid --}}
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5">
+                    @foreach($educationItems as $item)
+                        <article data-education-card data-category="{{ $item['category'] }}"
+                                 class="group bg-slate-50 rounded-2xl border border-slate-200/90 shadow-2xs hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col min-w-0">
+                            <a href="{{ asset($item['image']) }}"
+                               data-lightbox-group="education"
+                               data-src="{{ asset($item['image']) }}"
+                               data-title="{{ $item['title'] }} ({{ $item['category'] }})"
+                               data-caption="{{ $item['description'] }}"
+                               class="relative block aspect-square bg-navy-950 overflow-hidden cursor-zoom-in">
+                                <img src="{{ asset($item['image']) }}"
+                                     alt="{{ $item['title'] }} — {{ $item['category'] }}"
+                                     loading="lazy"
+                                     class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500">
+                                <span class="absolute top-2 left-2 rounded-full {{ $item['category'] === 'Masjidil Haram' ? 'bg-navy-900/90 text-white' : 'bg-gold-500 text-navy-950' }} text-[9px] sm:text-[11px] font-bold px-2 py-0.5 sm:px-2.5 sm:py-1 shadow-xs leading-tight">
+                                    {{ $item['category'] }}
+                                </span>
+                                <span class="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-full bg-navy-950/80 text-white text-[10px] font-medium px-2 py-1 backdrop-blur-xs opacity-90 group-hover:opacity-100">
+                                    <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16zm0-11v6m-3-3h6"/>
+                                    </svg>
+                                    <span class="hidden sm:inline">Perbesar</span>
+                                </span>
+                            </a>
+                            <div class="p-3 sm:p-4 flex-1 flex flex-col">
+                                <h3 class="font-bold text-xs sm:text-base text-navy-900 leading-snug">{{ $item['title'] }}</h3>
+                                <p class="text-[11px] sm:text-xs text-slate-600 mt-1.5 leading-relaxed line-clamp-3">{{ $item['description'] }}</p>
+                            </div>
+                        </article>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
+    {{-- Section 6: Review & Testimoni + Banner CTA (#review) --}}
+    <section id="review" class="py-16 lg:py-24 bg-slate-50 border-t border-slate-200/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-12">
                 <span class="inline-block rounded-full bg-amber-50 text-amber-700 font-bold text-xs uppercase tracking-wider px-4 py-1.5 mb-3">
@@ -619,7 +687,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
                 @foreach($testimonials as $testimonial)
-                    <div class="rounded-3xl bg-slate-50 border border-slate-200/90 p-6 flex flex-col justify-between shadow-2xs">
+                    <div class="rounded-3xl bg-white border border-slate-200/90 p-6 flex flex-col justify-between shadow-2xs">
                         <div>
                             <div class="flex items-center gap-1 text-gold-500 mb-3">
                                 @for($i = 1; $i <= 5; $i++)
